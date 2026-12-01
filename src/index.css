@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-50 text-charcoal-800 font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  @apply bg-ember-500 text-white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-cream-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ember-400 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ember-500;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember-500 px-7 py-3.5 font-semibold text-white shadow-glow transition-all duration-300 hover:bg-ember-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-charcoal-900 px-7 py-3.5 font-semibold text-charcoal-900 transition-all duration-300 hover:bg-charcoal-900 hover:text-cream-50;
+  }
+  .section-pad {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  .container-x {
+    @apply mx-auto max-w-7xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-ember-500 to-flame-500 bg-clip-text text-transparent;
+  }
+  .card-base {
+    @apply rounded-3xl bg-white shadow-card transition-all duration-500;
+  }
+  .input-base {
+    @apply w-full rounded-2xl border border-charcoal-200 bg-white px-4 py-3 text-sm text-charcoal-800 outline-none transition-all duration-300 placeholder:text-charcoal-400 focus:border-ember-400 focus:ring-4 focus:ring-ember-100;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
